@@ -1,9 +1,60 @@
 # Fast Shop E2E — Playwright + Cucumber (JavaScript)
 
-Este projeto automatiza cenários essenciais de um fluxo de compra usando:
-- Playwright (E2E)
-- Cucumber (Gherkin pt-BR)
-- Seleção **aleatória** de produto (a partir de uma listagem/resultado)
+Automação de testes ponta a ponta (E2E) usando **Playwright + JavaScript + Cucumber (Gherkin)** aplicada a um fluxo básico de compra em e-commerce, utilizando o site **Fast Shop** como alvo:  
+https://site.fastshop.com.br
+
+> Observação: os testes **não finalizam a compra**. O objetivo é validar navegação, carrinho e comportamento do checkout até o ponto permitido.
+
+---
+
+## ✅ Tecnologias
+- Node.js
+- Playwright
+- Cucumber (cucumber-js)
+- Gherkin (`# language: pt`)
+- Relatórios/artefatos:
+  - Screenshot no cenário com falha
+  - Trace (zip) em falhas (quando configurado)
+
+---
+
+## 📌 Cobertura de cenários (indispensáveis)
+Os cenários foram desenhados para cobrir um “mínimo saudável” de automação de e-commerce:
+
+- Buscar um produto e abrir a PDP (página de detalhes)
+- Adicionar produto ao carrinho a partir da PDP (inclui variações quando necessário)
+- Atualizar quantidade no carrinho e validar recalculo de total
+- Remover item do carrinho
+- Avançar do carrinho para o checkout (sem finalizar compra)
+- Aplicar cupom inválido e validar comportamento esperado
+- Persistência do carrinho ao recarregar página
+
+---
+
+## 📁 Estrutura do projeto (resumo)
+- `features/`
+  - `*.feature` (cenários em Gherkin)
+  - `step-definitions/` (steps em JS)
+  - `support/` (hooks, world, env)
+- `src/`
+  - `pages/` (Page Objects: Home, Listing, Product, Secure/Checkout)
+  - `utils/` (helpers, assert, waits)
+
+---
+
+## ⚙️ Pré-requisitos
+- Node.js (recomendado 18+)
+- Git (para versionamento)
+
+---
+
+## ▶️ Instalação
+Na raiz do projeto:
+
+```bash
+npm install
+npx playwright install
+
 
 ## Requisitos
 - Node.js 18+ (recomendado)
